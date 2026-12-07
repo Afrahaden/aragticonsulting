@@ -270,3 +270,79 @@ img{display:block}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
   .reveal{opacity:1;transform:none}
 }
+
+
+/* ==========================================
+   CORE SERVICES — RESPONSIVE FIVE-CARD GRID
+========================================== */
+
+.card-grid.services-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 24px;
+  align-items: stretch;
+}
+
+/* Desktop: Three cards per row */
+
+.services-grid > .info-card {
+  grid-column: span 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+/* Center the last two cards */
+
+.services-grid > .info-card:nth-child(4) {
+  grid-column: 2 / span 2;
+}
+
+.services-grid > .info-card:nth-child(5) {
+  grid-column: 4 / span 2;
+}
+
+/* Align Learn More links */
+
+.services-grid .info-card .text-link {
+  margin-top: auto;
+  padding-top: 16px;
+}
+
+/* Tablet: Two cards per row */
+
+@media (max-width: 1024px) {
+  .card-grid.services-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .services-grid > .info-card:nth-child(n) {
+    grid-column: span 2;
+  }
+
+  .services-grid > .info-card:nth-child(5) {
+    grid-column: 2 / span 2;
+  }
+}
+
+/* Mobile: One card per row */
+
+@media (max-width: 600px) {
+  .card-grid.services-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .services-grid > .info-card:nth-child(n) {
+    grid-column: 1 / -1;
+  }
+
+  .services-grid > .info-card {
+    min-height: auto;
+    padding: 26px 24px;
+  }
+}
